@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MaterialTakeOff",
+  "type": "object",
+  "required": ["project_info", "line_items", "components", "summary"],
+  "properties": {
+    "project_info": {
+      "type": "object",
+      "properties": {
+        "project_name": { "type": ["string", "null"] },
+        "drawing_number": { "type": ["string", "null"] },
+        "line_number": { "type": ["string", "null"] },
+        "revision": { "type": ["string", "null"] },
+        "material_spec": { "type": ["string", "null"] },
+        "design_pressure": { "type": ["string", "null"] },
+        "design_temperature": { "type": ["string", "null"] }
+      }
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_number", "description", "category", "quantity", "unit"],
+        "properties": {
+          "item_number": { "type": "integer" },
+          "description": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["pipe", "fitting", "valve", "flange", "gasket", "bolt_set", "support", "instrument", "other"]
+          },
+          "size": { "type": ["string", "null"] },
+          "rating": { "type": ["string", "null"] },
+          "material": { "type": ["string", "null"] },
+          "quantity": { "type": "number" },
+          "unit": { "type": "string" },
+          "length_m": { "type": ["number", "null"] },
+          "notes": { "type": ["string", "null"] },
+          "confidence": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "type", "quantity"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["pipe", "fitting", "valve", "flange", "gasket", "bolt_set", "support", "instrument", "other"]
+          },
+          "type": { "type": "string" },
+          "size": { "type": ["string", "null"] },
+          "rating": { "type": ["string", "null"] },
+          "material": { "type": ["string", "null"] },
+          "quantity": { "type": "number" },
+          "actuator_type": { "type": ["string", "null"] },
+          "length_m": { "type": ["number", "null"] },
+          "confidence": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total_items": { "type": "integer" },
+        "total_pipe_length_m": { "type": "number" },
+        "fitting_count": { "type": "integer" },
+        "valve_count": { "type": "integer" },
+        "flange_count": { "type": "integer" },
+        "support_count": { "type": "integer" },
+        "categories": { "type": "object" }
+      }
+    }
+  }
+}
